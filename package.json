@@ -1,0 +1,149 @@
+{
+  "name": "atlas-mlflow",
+  "displayName": "Atlas - MLflow Visualizer",
+  "description": "VS Code extension for MLflow run visualization with matplotlib/seaborn diagnostics",
+  "version": "0.1.0",
+  "publisher": "atlas",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Data Science",
+    "Visualization",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "mlflow",
+    "machine learning",
+    "visualization",
+    "matplotlib",
+    "seaborn",
+    "attention",
+    "diagnostics"
+  ],
+  "activationEvents": [
+    "onView:atlas.runBrowser",
+    "onCommand:atlas.connect"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "atlas",
+          "title": "Atlas",
+          "icon": "resources/atlas-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "atlas": [
+        {
+          "id": "atlas.runBrowser",
+          "name": "Run Browser",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "atlas.connect",
+        "title": "Atlas: Connect to MLflow"
+      },
+      {
+        "command": "atlas.useWorkspaceMlruns",
+        "title": "Atlas: Use Workspace ./mlruns"
+      },
+      {
+        "command": "atlas.refreshRuns",
+        "title": "Atlas: Refresh Runs"
+      },
+      {
+        "command": "atlas.openRunDetail",
+        "title": "Atlas: Open Run Detail"
+      },
+      {
+        "command": "atlas.generateScalarDashboard",
+        "title": "Atlas: Generate Scalar Dashboard"
+      },
+      {
+        "command": "atlas.generateAttentionGrid",
+        "title": "Atlas: Generate Attention Grid"
+      },
+      {
+        "command": "atlas.generateAttentionSummary",
+        "title": "Atlas: Generate Attention Summary"
+      },
+      {
+        "command": "atlas.generateMatrixPair",
+        "title": "Atlas: Generate Matrix Pair"
+      },
+      {
+        "command": "atlas.exportFigure",
+        "title": "Atlas: Export Figure"
+      },
+      {
+        "command": "atlas.copyPython",
+        "title": "Atlas: Copy Python Snippet"
+      }
+    ],
+    "configuration": {
+      "title": "Atlas",
+      "properties": {
+        "atlas.trackingUri": {
+          "type": "string",
+          "default": "file:./mlruns",
+          "description": "MLflow tracking URI (e.g., file:./mlruns or http://localhost:5000)"
+        },
+        "atlas.defaultExperiment": {
+          "type": "string",
+          "default": "",
+          "description": "Default experiment name to select on startup"
+        },
+        "atlas.pythonInterpreter": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Python interpreter (leave empty for auto-detect)"
+        },
+        "atlas.cacheDir": {
+          "type": "string",
+          "default": ".atlas/cache",
+          "description": "Directory for artifact cache"
+        },
+        "atlas.previewMaxDim": {
+          "type": "number",
+          "default": 256,
+          "description": "Maximum dimension for preview downsampling"
+        },
+        "atlas.exportDir": {
+          "type": "string",
+          "default": "atlas/exports",
+          "description": "Default directory for exported figures"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "ts-loader": "^9.5.0",
+    "typescript": "^5.3.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {}
+}
